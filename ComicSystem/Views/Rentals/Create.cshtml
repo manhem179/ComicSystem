@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Rent";
+}
+<h2>Rent book</h2>
+<form method="post" asp-action="Create">
+    <div class="mb-3">
+        <label>Customer</label>
+        <select name="customerId" class="form-control">
+            @foreach(var c in (IEnumerable<ComicSystem.Models.Customer>)ViewBag.Customers) {
+                <option value="@c.CustomerID">@c.FullName (@c.PhoneNumber)</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Book</label>
+        <select name="comicBookId" class="form-control">
+            @foreach(var b in (IEnumerable<ComicSystem.Models.ComicBook>)ViewBag.Books) {
+                <option value="@b.ComicBookID">@b.Title - @b.PricePerDay</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Quantity</label>
+        <input type="number" name="quantity" class="form-control" value="1" />
+    </div>
+    <div class="mb-3">
+        <label>Return Date</label>
+        <input type="date" name="returnDate" class="form-control" />
+    </div>
+    <button class="btn btn-primary">Rent</button>
+</form>

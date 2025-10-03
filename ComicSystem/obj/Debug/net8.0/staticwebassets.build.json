@@ -1,0 +1,20 @@
+{
+  "Version": 1,
+  "Hash": "usIP5t/0ZB+bEAvcBB2z4t8quIya8ofTLhDezwKNTQs=",
+  "Source": "ComicSystem",
+  "BasePath": "_content/ComicSystem",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "ComicSystem\\wwwroot",
+      "Source": "ComicSystem",
+      "ContentRoot": "C:\\Users\\Manh\\Downloads\\ComicSystem\\ComicSystem\\wwwroot\\",
+      "BasePath": "_content/ComicSystem",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [],
+  "Endpoints": []
+}

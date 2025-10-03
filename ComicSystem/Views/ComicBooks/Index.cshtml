@@ -1,0 +1,27 @@
+@model IEnumerable<ComicSystem.Models.ComicBook>
+@{
+    ViewData["Title"] = "ComicBooks";
+}
+
+<h2>ComicBooks</h2>
+<p><a class="btn btn-primary" href="/ComicBooks/Create">Create New</a></p>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Title</th><th>Author</th><th>PricePerDay</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach(var b in Model) {
+        <tr>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.PricePerDay</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" href="/ComicBooks/Edit/@b.ComicBookID">Edit</a>
+                <form method="post" action="/ComicBooks/Delete/@b.ComicBookID" style="display:inline;">
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Report";
+}
+<h2>Report Rentals</h2>
+<form method="post" asp-action="Index" class="row g-3 mb-3">
+    <div class="col-auto">
+        <input type="date" name="startDate" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <input type="date" name="endDate" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary">Run</button>
+    </div>
+</form>
+
+@if (ViewBag.Results != null)
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Book name</th>
+                <th>Rental date</th>
+                <th>Return date</th>
+                <th>Customer</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+        @{
+            var i = 1;
+            foreach (var r in (IEnumerable<dynamic>)ViewBag.Results)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@r.BookName</td>
+                    <td>@(((DateTime)r.RentalDate).ToString("dd/MM/yyyy"))</td>
+                    <td>@(r.ReturnDate == null ? "" : ((DateTime)r.ReturnDate).ToString("dd/MM/yyyy"))</td>
+                    <td>@r.CustomerName</td>
+                    <td>@r.Quantity</td>
+                </tr>
+                i++;
+            }
+        }
+        </tbody>
+    </table>
+}
